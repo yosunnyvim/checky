@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"time"
 )
 
 func help() {
@@ -16,23 +15,6 @@ Options:
 --help   Display help text`)
 }
 
-func getCPUUsage() (float32, error) {
-	tot1, idle1, err := cpuInfo()
-	if err != nil {
-		return 0, err
-	}
-
-	time.Sleep(time.Second)
-
-	tot2, idle2, err := cpuInfo()
-	if err != nil {
-		return 0, err
-	}
-	tot := tot2 - tot1
-	idle := idle2 - idle1
-
-	return float32(tot-idle) / float32(tot) * 100, nil
-}
 
 func main() {
 	if len(os.Args) < 2 || len(os.Args) > 3 {

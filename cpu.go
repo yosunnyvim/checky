@@ -5,6 +5,7 @@ import (
     "os"
     "strconv"
     "strings"
+		"time"
 )
 func getCPU(line string) (int64,int64,error){
 	cnt:=0
@@ -52,4 +53,21 @@ func cpuInfo()(int64,int64,error){
 			return 0,0,err
 		}
 		return tot,idle,nil
+}
+func getCPUUsage() (float32, error) {
+	tot1, idle1, err := cpuInfo()
+	if err != nil {
+		return 0, err
+	}
+
+	time.Sleep(time.Second)
+
+	tot2, idle2, err := cpuInfo()
+	if err != nil {
+		return 0, err
+	}
+	tot := tot2 - tot1
+	idle := idle2 - idle1
+
+	return float32(tot-idle) / float32(tot) * 100, nil
 }
